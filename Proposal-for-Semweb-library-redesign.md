@@ -13,49 +13,52 @@ Observations:
     They are now (implicitly typed) XSD strings.
   * RDF 1.1 specifies the values of language-tagged strings as pairs of lexical expression and language tag _in that order_.
 
+Requirement:
+  * `rdf(S,P,O)` <=> `rdf(S,P,X), X=O` (steadfastness)
+
 Proposal:
   * One representation for literals:
-    1. `lexical(D, Lex)`
-    2. `lexical(rdf:langString, Lex-Lang)`
-    3. `lexical(xsd:string, Lex)`
-  * `rdf_assert(S,P,O), rdf(S,P,O)` is always true.
-  * `rdf_assert(S,P,O), rdf(S,P,X), X = O` is always true.
-  * It is expensive to translate to canonical lexical expressions.
+    1. `TextOrValue^^Type` (Value for known types)
+    2. `Text@Lang`
+  * Output arg binds to above form.
+  * Input for query can only be one of the above.
 
+Assert:
+  * Convert literal value
+    - Prolog integer         --> xsd:integer
+    - Prolog float           --> xsd:double
+    - Prolog true/false      --> xsd:boolean
+    - String^^KnownType      --> Value^^KnownType
+    - String^^xsd:langString --> error
+    - 0/1^^xsd:boolean       --> true/false^^xsd:boolean
+    - String^^UnknownType    --> String^^UnknownType
+    - Atom^^KnownType        --> Value^^KnownType
+    - Atom^^UnknownType      --> String^^UnknownType
+    - String		     --> String^^xsd:string
+    - String@Lang	     --> String@Lang
+    - Atom@Lang		     --> String@Lang
 
-### 1.2 Lexical expression or value?
+  * Issue: time and duration representation.  Two places: internal
+    value space and Prolog representation.  Options:
 
-Observation:
-  * Storing literal values i.o. lexical expressions would speed up `rdf/[3,4]` considerably.
+    - Value space
+      - Canonical strings
+      - Time-stamp
+    - Prolog representation
+      - Canonical strings
+      - Time-stamp
+      - Compound term or dict.  These are expensive to create and
+        parse, so most likely not a good idea.
 
-Proposal:
-  * One representation for interpreted literals:
-    1. `type(D, V)`
-    2. `type(rdf:langString, Lex-Lang)`
-    3. `type(xsd:string, V)`
-  * Add `rdf_load/2` option `interpret_literals(+bool)` to either assert `lexical/1` (default) or `type/1`.
-  * If a datatype IRI is not recognized and `interpret_literals(true)` then throw a warning and assert the literal using `lexical/1`.
+### New and obsolete predicates
+
+  * Add rdf_canonical_literal(+Input, -Canonical).
+  * Add rdf_match(S,P,Pattern,O)
+  * Add rdf_match(S,P,Pattern,O,G)
+    Pattern Pattern is first arg of current literal(Pattern, Literal)
+    or lang_matches(Lang).
+
   * Remove option `convert_typed_literal(:)`.
-
-
-### 1.3 Canonical lexical expressions
-
-Observation:
-  * If we can presume that all literals have canonical lexical expressions then this makes it easier to search for triples.
-
-Proposal:
-  * All assertion predicates that assert lexical expressions do so canonically.
-
-
-### 1.4 Syntactic sugar for literals
-
-Observation:
-  * Turtle is an often-used format for manual RDF data entry.
-
-Proposal:
-  * Use Turtle-like syntactic sugar for literals:
-    * `Text@Lang` (Turtle: `"Lex"@Lang`)
-    * `Value^^Type` (Turtle: `"Lex"^^Datatype`)
 
 
 ### 1.4 Literal sorting
@@ -65,23 +68,7 @@ Observation:
     This implies we cannot optimize SPARQL queries that use comparison operators.
 
 
-### 1.5 Language-tag matching
-
-Not all predicates are currently matching language tags in language-tagged strings according to BCP 47, e.g., [2] currently does not match [1].
-
-```turtle
-[1]   ex:a ex:b "c"@en-US .
-```
-
-```prolog
-[2]   ?- rdfs_label(rdf:s, en, Label).
-```
-
-
-
 ## 2 Simplify the basic API
-
-There should be a difference between (1) predicates that enumerate existing RDF terms, (2) predicates that create new RDF terms and (3) predicates that check whether something is an RDF term.
 
 ### 2.1 API for enumerating existing terms
 
@@ -152,6 +139,9 @@ Proposals:
     * If `format(-)` then use [`rdf_guess_format/3`](https://github.com/wouterbeek/plRdf/blob/master/prolog/rdf/rdf_guess.pl) to determine the serialization format.
     * If `Input` is an HTTP(S) IRI then option `base_iri` is automatically set.
     * Option `format(?)` can either be used to set a serialization format or it can be used to return the serialization format that was heuristically found.
+
+Format guessing should probably be part of a new library, keeping the
+plugin based infrastructure for rdf_db.pl.
 
 
 ### 3.2 Loading named graphs
