@@ -220,25 +220,25 @@ Proposal:
 
 Terminology:
 
-  | **Term**      | **Intended meaning**        |
-  |:-------------:|:---------------------------:|
-  | RDF statement | RDF triple or RDF quadruple |
+| **Term**      | **Intended meaning**        |
+|:-------------:|:---------------------------:|
+| RDF statement | RDF triple or RDF quadruple |
 
 Variable names:
 
-  | **Variable name** | **Intended expansion** |
-  |:-----------------:|:----------------------:|
-  | `C`               | Class                  |
-  | `D`               | Datatype               |
-  | `G`               | Graph                  |
-  | `I`               | Instance               |
-  | `Lex`             | Lexical expression     |
-  | `O`               | Object term            |
-  | `P`               | Predicate term         |
-  |                   | Property               |
-  | `S`               | Subject term           |
-  | `T`               | RDF term               |
-  | `V`               | Value                  |
+| **Variable name** | **Intended expansion** |
+|:-----------------:|:----------------------:|
+| `C`               | Class                  |
+| `D`               | Datatype               |
+| `G`               | Graph                  |
+| `I`               | Instance               |
+| `Lex`             | Lexical expression     |
+| `O`               | Object term            |
+| `P`               | Predicate term         |
+|                   | Property               |
+| `S`               | Subject term           |
+| `T`               | RDF term               |
+| `V`               | Value                  |
 
 
 
