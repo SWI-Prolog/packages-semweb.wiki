@@ -60,6 +60,45 @@ Proposal:
     * `Pattern` is `lang_matches(BasicLangRange)` ([SPARQL 1.1 compatibility](http://www.w3.org/TR/sparql11-query/#func-langMatches)), `basic_filtering(BasicLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.1)), and `extended_filtering(ExtendedLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.2)).  `lang_matches/1` and `basic_filtering/1` have the same behavior.
   * Remove option `convert_typed_literal(:)`.
 
+### 1.3 Datatype support
+
+| **Datatype**             | **Compatibility** | **Prolog type**                 |
+|:------------------------:|:-----------------:|:-------------------------------:|
+| `xsd:NCName`             | OWL               | ???                             |
+| `xsd:NMTOKEN`            | OWL               | ???                             |
+| `xsd:Name`               | OWL               | ???                             |
+| `xsd:anyURI`             | OWL               | ???                             |
+| `xsd:base64Binary`       | OWL               | ???                             |
+| `xsd:boolean`            | OWL               | `'true'` and `'false'`          |
+| `xsd:byte`               | OWL               | between(-128,127)               |
+| `xsd:date`               | OWL               | TBD                             |
+| `xsd:dateTime`           | OWL               | TBD                             |
+| `xsd:double`             | OWL               | **64-bit float**                |
+| `xsd:decimal`            | OWL               | **rational**                    |
+| `xsd:float`              | OWL               | **32-bit float**                |
+| `xsd:gDay`               | OWL               | TBD                             |
+| `xsd:gMonth`             | OWL               | TBD                             |
+| `xsd:gMonthDay`          | OWL               | TBD                             |
+| `xsd:gYearMonth`         | OWL               | TBD                             |
+| `xsd:gYear`              | OWL               | TBD                             |
+| `xsd:hexBinary`          | OWL               | ???                             |
+| `xsd:int`                | OWL               | 32-bit integer                  |
+| `xsd:integer`            | OWL               | **between(-∞,∞)**               |
+| `xsd:language`           | OWL               | ???                             |
+| `xsd:long`               | OWL               | 64-bit integer                  |
+| `xsd:negativeInteger`    | OWL               | **between(-∞,-1)**              |
+| `xsd:nonNegativeInteger` | OWL               | **between(0,∞)**                |
+| `xsd:nonPositiveInteger` | OWL               | **between(-∞,0)**               |
+| `xsd:normalizedString`   | OWL               | ???                             |
+| `xsd:positiveInteger`    | OWL               | **between(1,∞)**                |
+| `xsd:short`              | OWL               | between(-32768,32767)           |
+| `xsd:string`             | OWL               | string                          |
+| `xsd:time`               | OWL               | TBD                             |
+| `xsd:token`              | OWL               | ???                             |
+| `xsd:unsignedByte`       | OWL               | between(0,255)                  |
+| `xsd:unsignedInt`        | OWL               | between(0,4294967295)           |
+| `xsd:unsignedLong`       | OWL               | between(0,18446744073709551615) |
+| `xsd:unsignedShort`      | OWL               | between(0,65535)                |
 
 ### 1.4 Literal sorting
 
