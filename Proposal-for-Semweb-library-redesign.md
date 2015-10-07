@@ -66,6 +66,9 @@ Proposal:
 |:------------------------:|:-----------------:|:-------------------------------:|
 | `owl:rational`           | OWL 2             | **rational**                    |
 | `owl:real`               | OWL 2             | ???                             |
+| `rdf:HTML`               |      , RDF 1.1    | ???                             |
+| `rdf:XMLLiteral`         |      , RDF 1.1    | ???                             |
+| `rdf:langString`         |      , RDF 1.1    | STRING@STRING                   |
 | `xsd:NCName`             | OWL 2, RDF 1.1    | ???                             |
 | `xsd:NMTOKEN`            | OWL 2, RDF 1.1    | ???                             |
 | `xsd:Name`               | OWL 2, RDf 1.1    | ???                             |
