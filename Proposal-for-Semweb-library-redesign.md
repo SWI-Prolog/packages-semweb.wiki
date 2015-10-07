@@ -30,8 +30,8 @@ Proposal:
 | Atoms `true` and `false` | `Atom^^xsd:boolean`         |
 | `String^^KnownType`      | `Value^^KnownType`          |
 | `Atom^^KnownType`        | `Value^^KnownType`          |
-| `String^^xsd:langString` | error                       |
-| `Atom^^xsd:langString`   | error                       |
+| `String^^rdf:langString` | error                       |
+| `Atom^^rdf:langString`   | error                       |
 | `String^^UnknownType`    | `String^^UnknownType`       |
 | `Atom^^UnknownType`      | `String^^UnknownType`       |
 | `[0|1]^^xsd:boolean`     | `[true|false]^^xsd:boolean` |
