@@ -35,9 +35,9 @@ Proposal:
 | `String^^UnknownType`    | `String^^UnknownType`       |
 | `Atom^^UnknownType`      | `String^^UnknownType`       |
 | `[0|1]^^xsd:boolean`     | `[true|false]^^xsd:boolean` |
-| `String`		   | `String^^xsd:string`        |
+| `String`                 | `String^^xsd:string`        |
 | `String@Lang`	           | `String@Lang`               |
-| `Atom@Lang`		   | `String@Lang`               |
+| `Atom@Lang`              | `String@Lang`               |
 
 
 ### 1.2 New literal API
@@ -47,7 +47,11 @@ Proposal:
   * Add `rdf_match(S,P,Pattern,O)`
   * Add `rdf_match(S,P,Pattern,O,G)`.
     * `Pattern` is the first arg of current `literal(Pattern, Literal)`, or
-    * `Pattern` is `lang_matches(BasicLangRange)` ([SPARQL 1.1 compatibility](http://www.w3.org/TR/sparql11-query/#func-langMatches)), `basic_filtering(BasicLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.1)), and `extended_filtering(ExtendedLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.2)).  `lang_matches/1` and `basic_filtering/1` have the same behavior.
+    * `Pattern` for matching language ranges:
+	  * `lang_matches(BasicLangRange)` ([SPARQL 1.1 compatibility](http://www.w3.org/TR/sparql11-query/#func-langMatches))
+	  * `basic_filtering(BasicLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.1))
+      * `extended_filtering(ExtendedLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.2)).
+	  * Notice that `lang_matches/1` and `basic_filtering/1` have the same behavior.
   * Remove option `convert_typed_literal(:)`.
 
 
@@ -177,6 +181,13 @@ Proposal:
   * Keep `rdf_is_literal/1` as-is.
   * Rename `rdf_is_resource/1` → `rdf_is_iri/1`.
   * Change `rdf_is_resource/1`/`rdf_is_iri/1` to not succeed for non-IRIs.
+
+
+## 2.4 Relocate non-RDF predicates
+
+Proposal:
+  * Rename and relocate `rdf_md5/2`.
+    Mention in the documentation that this should not be used for security purposes (but there are many other applications where is can be useful).
 
 
 
