@@ -9,22 +9,21 @@ Observations:
     1. `literal(type(D, Lex))`
     2. `literal(lang(Lang, Lex))`
     3. `literal(Lex)`
-  * Simple literals (variant 3) were removed in RDF 1.1.
-    They are now (implicitly typed) XSD strings.
+  * Simple literals (variant 3) were removed in RDF 1.1.  They are now (implicitly typed) XSD strings.
   * RDF 1.1 specifies the values of language-tagged strings as pairs of lexical expression and language tag _in that order_.
 
 Requirement:
   * `rdf(S,P,O)` <=> `rdf(S,P,X), X=O` (steadfastness)
 
 Proposal:
-  * One representation for literals:
-    1. `TextOrValue^^Type` (Value for known types)
+  * Two representations for literals:
+    1. `TextOrValue^^Type` (value for known types)
     2. `Text@Lang`
   * Output arg binds to above form.
   * Input for query can only be one of the above.
 
-Assert:
-  * Convert literal value
+Assert converts the literal value:
+
     - Prolog integer         --> xsd:integer
     - Prolog float           --> xsd:double
     - Prolog true/false      --> xsd:boolean
