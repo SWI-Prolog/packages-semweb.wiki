@@ -21,8 +21,7 @@ Proposal:
     2. `Text@Lang`
   * Output arg binds to above form.
   * Input for query can only be one of the above.
-
-Assert converts literal object arguments as follows:
+  * RDF assertion predicate converts literal object arguments according to the following table.
 
 | **Prolog term**          | **Prolog lexical form**     |
 |:------------------------:|:---------------------------:|
@@ -40,26 +39,25 @@ Assert converts literal object arguments as follows:
 | `String@Lang`	           | `String@Lang`               |
 | `Atom@Lang`		   | `String@Lang`               |
 
-  * Issue: time and duration representation.  Two places: internal
-    value space and Prolog representation.  Options:
+Open issues:
+  * Date-time, recurring date-time and duration representations.  Two places: internal
+    value space and Prolog representation.  There are several options:
+    * Value space
+      * Canonical strings
+      * Time-stamp
+    * Prolog representation
+      * Canonical strings
+      * Time-stamp
+      * Compound term or dict.  These are expensive to create and parse, so most likely not a good idea.
 
-    - Value space
-      - Canonical strings
-      - Time-stamp
-    - Prolog representation
-      - Canonical strings
-      - Time-stamp
-      - Compound term or dict.  These are expensive to create and
-        parse, so most likely not a good idea.
+### 1.2 New literal API
 
-### New and obsolete predicates
-
-  * Add rdf_canonical_literal(+Input, -Canonical).
-  * Add rdf_match(S,P,Pattern,O)
-  * Add rdf_match(S,P,Pattern,O,G)
-    Pattern Pattern is first arg of current literal(Pattern, Literal)
-    or lang_matches(Lang).
-
+Proposal:
+  * Add `rdf_canonical_literal(+Input, -Canonical).
+  * Add `rdf_match(S,P,Pattern,O)
+  * Add `rdf_match(S,P,Pattern,O,G)`.
+    * `Pattern` is the first arg of current `literal(Pattern, Literal)`, or
+    * `Pattern` is `lang_matches(BasicLangRange)` ([SPARQL 1.1 compatibility](http://www.w3.org/TR/sparql11-query/#func-langMatches)), `basic_filtering(BasicLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.1)), and `extended_filtering(ExtendedLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.2)).  `lang_matches/1` and `basic_filtering/1` have the same behavior.
   * Remove option `convert_typed_literal(:)`.
 
 
