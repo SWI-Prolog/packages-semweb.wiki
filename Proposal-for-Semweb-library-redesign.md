@@ -22,20 +22,23 @@ Proposal:
   * Output arg binds to above form.
   * Input for query can only be one of the above.
 
-Assert converts the literal value:
+Assert converts literal object arguments as follows:
 
-    - Prolog integer         --> xsd:integer
-    - Prolog float           --> xsd:double
-    - Prolog true/false      --> xsd:boolean
-    - String^^KnownType      --> Value^^KnownType
-    - String^^xsd:langString --> error
-    - 0/1^^xsd:boolean       --> true/false^^xsd:boolean
-    - String^^UnknownType    --> String^^UnknownType
-    - Atom^^KnownType        --> Value^^KnownType
-    - Atom^^UnknownType      --> String^^UnknownType
-    - String		     --> String^^xsd:string
-    - String@Lang	     --> String@Lang
-    - Atom@Lang		     --> String@Lang
+| **Prolog term**          | **Prolog lexical form**     |
+|:------------------------:|:---------------------------:|
+| Integer                  | `Integer^^xsd:integer`      |
+| Float                    | `Float^^xsd:double`         |
+| Atoms `true` and `false` | `Atom^^xsd:boolean`         |
+| `String^^KnownType`      | `Value^^KnownType`          |
+| `Atom^^KnownType`        | `Value^^KnownType`          |
+| `String^^xsd:langString` | error                       |
+| `Atom^^xsd:langString`   | error                       |
+| `String^^UnknownType`    | `String^^UnknownType`       |
+| `Atom^^UnknownType`      | `String^^UnknownType`       |
+| `[0|1]^^xsd:boolean`     | `[true|false]^^xsd:boolean` |
+| `String`		   | `String^^xsd:string`        |
+| `String@Lang`	           | `String@Lang`               |
+| `Atom@Lang`		   | `String@Lang`               |
 
   * Issue: time and duration representation.  Two places: internal
     value space and Prolog representation.  Options:
