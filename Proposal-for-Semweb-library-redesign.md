@@ -116,6 +116,12 @@ Open issues:
   3. Floating point numbers have values that are not covered by Prolog float: NaN, -0, +0, -∞, +∞.
   4. Should HTML/XML literals be stored as serializations or as DOM objects?
 
+TODO:
+  * Add equivalence relation for each datatype.
+  * Add identity relation for each datatype.
+  * How does SPARQL 1.1 compare literals whose datatypes are strict subtypes?
+    E.g., `"1"^^xsd:integer < "2"^^xsd:int`
+
 
 ### 1.4 Literal sorting
 
