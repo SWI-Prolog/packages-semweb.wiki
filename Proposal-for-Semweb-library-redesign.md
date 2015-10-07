@@ -64,17 +64,19 @@ Proposal:
 
 | **Datatype**             | **Compatibility** | **Prolog type**                 |
 |:------------------------:|:-----------------:|:-------------------------------:|
+| `owl:rational`           | OWL 2             | ??? |
+| `owl:real`               | OWL 2             | ??? |
 | `xsd:NCName`             | OWL               | ???                             |
 | `xsd:NMTOKEN`            | OWL               | ???                             |
 | `xsd:Name`               | OWL               | ???                             |
 | `xsd:anyURI`             | OWL               | ???                             |
 | `xsd:base64Binary`       | OWL               | ???                             |
 | `xsd:boolean`            | OWL               | `'true'` and `'false'`          |
-| `xsd:byte`               | OWL               | between(-128,127)               |
+| `xsd:byte`               | OWL 2             | between(-128,127)               |
 | `xsd:date`               | OWL               | TBD                             |
 | `xsd:dateTime`           | OWL               | TBD                             |
 | `xsd:double`             | OWL               | **64-bit float**                |
-| `xsd:decimal`            | OWL               | **rational**                    |
+| `xsd:decimal`            | OWL 2             | **rational**                    |
 | `xsd:float`              | OWL               | **32-bit float**                |
 | `xsd:gDay`               | OWL               | TBD                             |
 | `xsd:gMonth`             | OWL               | TBD                             |
@@ -82,23 +84,23 @@ Proposal:
 | `xsd:gYearMonth`         | OWL               | TBD                             |
 | `xsd:gYear`              | OWL               | TBD                             |
 | `xsd:hexBinary`          | OWL               | ???                             |
-| `xsd:int`                | OWL               | 32-bit integer                  |
-| `xsd:integer`            | OWL               | **between(-∞,∞)**               |
+| `xsd:int`                | OWL 2             | 32-bit integer                  |
+| `xsd:integer`            | OWL 2             | **between(-∞,∞)**               |
 | `xsd:language`           | OWL               | ???                             |
-| `xsd:long`               | OWL               | 64-bit integer                  |
-| `xsd:negativeInteger`    | OWL               | **between(-∞,-1)**              |
-| `xsd:nonNegativeInteger` | OWL               | **between(0,∞)**                |
-| `xsd:nonPositiveInteger` | OWL               | **between(-∞,0)**               |
+| `xsd:long`               | OWL 2             | 64-bit integer                  |
+| `xsd:negativeInteger`    | OWL 2             | **between(-∞,-1)**              |
+| `xsd:nonNegativeInteger` | OWL 2             | **between(0,∞)**                |
+| `xsd:nonPositiveInteger` | OWL 2             | **between(-∞,0)**               |
 | `xsd:normalizedString`   | OWL               | ???                             |
-| `xsd:positiveInteger`    | OWL               | **between(1,∞)**                |
-| `xsd:short`              | OWL               | between(-32768,32767)           |
+| `xsd:positiveInteger`    | OWL 2             | **between(1,∞)**                |
+| `xsd:short`              | OWL 2             | between(-32768,32767)           |
 | `xsd:string`             | OWL               | string                          |
 | `xsd:time`               | OWL               | TBD                             |
 | `xsd:token`              | OWL               | ???                             |
-| `xsd:unsignedByte`       | OWL               | between(0,255)                  |
-| `xsd:unsignedInt`        | OWL               | between(0,4294967295)           |
-| `xsd:unsignedLong`       | OWL               | between(0,18446744073709551615) |
-| `xsd:unsignedShort`      | OWL               | between(0,65535)                |
+| `xsd:unsignedByte`       | OWL 2             | between(0,255)                  |
+| `xsd:unsignedInt`        | OWL 2             | between(0,4294967295)           |
+| `xsd:unsignedLong`       | OWL 2             | between(0,18446744073709551615) |
+| `xsd:unsignedShort`      | OWL 2             | between(0,65535)                |
 
 ### 1.4 Literal sorting
 
