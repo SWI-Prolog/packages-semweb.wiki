@@ -53,8 +53,8 @@ Open issues:
 ### 1.2 New literal API
 
 Proposal:
-  * Add `rdf_canonical_literal(+Input, -Canonical).
-  * Add `rdf_match(S,P,Pattern,O)
+  * Add `rdf_canonical_literal(+Input, -Canonical)`
+  * Add `rdf_match(S,P,Pattern,O)`
   * Add `rdf_match(S,P,Pattern,O,G)`.
     * `Pattern` is the first arg of current `literal(Pattern, Literal)`, or
     * `Pattern` is `lang_matches(BasicLangRange)` ([SPARQL 1.1 compatibility](http://www.w3.org/TR/sparql11-query/#func-langMatches)), `basic_filtering(BasicLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.1)), and `extended_filtering(ExtendedLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.2)).  `lang_matches/1` and `basic_filtering/1` have the same behavior.
@@ -140,8 +140,8 @@ Proposals:
     * If `Input` is an HTTP(S) IRI then option `base_iri` is automatically set.
     * Option `format(?)` can either be used to set a serialization format or it can be used to return the serialization format that was heuristically found.
 
-Format guessing should probably be part of a new library, keeping the
-plugin based infrastructure for rdf_db.pl.
+Notes:
+  * Format guessing should probably be part of a new library, keeping the plugin based infrastructure for library `rdf_db`.
 
 
 ### 3.2 Loading named graphs
