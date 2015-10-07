@@ -39,16 +39,6 @@ Proposal:
 | `String@Lang`	           | `String@Lang`               |
 | `Atom@Lang`		   | `String@Lang`               |
 
-Open issues:
-  * Date-time, recurring date-time and duration representations.  Two places: internal
-    value space and Prolog representation.  There are several options:
-    * Value space
-      * Canonical strings
-      * Time-stamp
-    * Prolog representation
-      * Canonical strings
-      * Time-stamp
-      * Compound term or dict.  These are expensive to create and parse, so most likely not a good idea.
 
 ### 1.2 New literal API
 
@@ -60,54 +50,72 @@ Proposal:
     * `Pattern` is `lang_matches(BasicLangRange)` ([SPARQL 1.1 compatibility](http://www.w3.org/TR/sparql11-query/#func-langMatches)), `basic_filtering(BasicLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.1)), and `extended_filtering(ExtendedLangRange)` ([BCP 47 compatibility](https://tools.ietf.org/html/rfc4647#section-3.3.2)).  `lang_matches/1` and `basic_filtering/1` have the same behavior.
   * Remove option `convert_typed_literal(:)`.
 
+
 ### 1.3 Datatype support
 
 | **Datatype**             | **Compatibility** | **Prolog type**                 |
 |:------------------------:|:-----------------:|:-------------------------------:|
-| `owl:rational`           | OWL 2             | **rational**                    |
-| `owl:real`               | OWL 2             | ???                             |
-| `rdf:HTML`               |      , RDF 1.1    | ???                             |
-| `rdf:XMLLiteral`         |      , RDF 1.1    | ???                             |
+| `owl:rational`           | OWL 2             | rational OpenIssue2             |
+| `owl:real`               | OWL 2             | TODO                            |
+| `rdf:HTML`               |      , RDF 1.1    | OpenIssue4                      |
+| `rdf:XMLLiteral`         | OWL 2, RDF 1.1    | OpenIssue4                      |
 | `rdf:langString`         |      , RDF 1.1    | STRING@STRING                   |
-| `xsd:NCName`             | OWL 2, RDF 1.1    | ???                             |
-| `xsd:NMTOKEN`            | OWL 2, RDF 1.1    | ???                             |
-| `xsd:Name`               | OWL 2, RDf 1.1    | ???                             |
-| `xsd:anyURI`             | OWL 2, RDF 1.1    | ???                             |
-| `xsd:base64Binary`       | OWL 2, RDF 1.1    | ???                             |
+| `xsd:NCName`             | OWL 2, RDF 1.1    | TODO                            |
+| `xsd:NMTOKEN`            | OWL 2, RDF 1.1    | TODO                            |
+| `xsd:Name`               | OWL 2, RDf 1.1    | TODO                            |
+| `xsd:anyURI`             | OWL 2, RDF 1.1    | TODO                            |
+| `xsd:base64Binary`       | OWL 2, RDF 1.1    | TODO                            |
 | `xsd:boolean`            | OWL 2, RDF 1.1    | `'true'` and `'false'`          |
 | `xsd:byte`               | OWL 2, RDF 1.1    | between(-128,127)               |
-| `xsd:date`               | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:dateTime`           | OWL 2, RDF 1.1    | TBD                             |
-| `xsd:dateTimeStamp`      | OWL 2, RDF 1.1    | TBD                             |
-| `xsd:dayTimeDuration`    |      , RDF 1.1    | TBD                             |
-| `xsd:double`             | OWL 2, RDF 1.1    | **64-bit float**                |
-| `xsd:decimal`            | OWL 2, RDF 1.1    | **rational**                    |
-| `xsd:ducration`          |      , RDF 1.1    | TBD                             |
-| `xsd:float`              | OWL 2, RDF 1.1    | **32-bit float**                |
-| `xsd:gDay`               | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:gMonth`             | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:gMonthDay`          | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:gYearMonth`         | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:gYear`              | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:hexBinary`          | OWL 2, RDF 1.1    | ???                             |
+| `xsd:date`               | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:dateTime`           | OWL 2, RDF 1.1    | OpenIssue1                      |
+| `xsd:dateTimeStamp`      | OWL 2, RDF 1.1    | OpenIssue1                      |
+| `xsd:dayTimeDuration`    |      , RDF 1.1    | OpenIssue1                      |
+| `xsd:double`             | OWL 2, RDF 1.1    | 64-bit float OpenIssue3         |
+| `xsd:decimal`            | OWL 2, RDF 1.1    | rational OpenIssue2             |
+| `xsd:duration`           |      , RDF 1.1    | OpenIssue1                      |
+| `xsd:float`              | OWL 2, RDF 1.1    | 32-bit float OpenIssue3         |
+| `xsd:gDay`               | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:gMonth`             | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:gMonthDay`          | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:gYearMonth`         | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:gYear`              | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:hexBinary`          | OWL 2, RDF 1.1    | TODO                            |
 | `xsd:int`                | OWL 2, RDF 1.1    | 32-bit integer                  |
-| `xsd:integer`            | OWL 2, RDF 1.1    | **between(-∞,∞)**               |
-| `xsd:language`           | OWL 2, RDF 1.1    | ???                             |
+| `xsd:integer`            | OWL 2, RDF 1.1    | between(-∞,∞) OpenIssue2        |
+| `xsd:language`           | OWL 2, RDF 1.1    | TODO                            |
 | `xsd:long`               | OWL 2, RDF 1.1    | 64-bit integer                  |
-| `xsd:negativeInteger`    | OWL 2, RDF 1.1    | **between(-∞,-1)**              |
-| `xsd:nonNegativeInteger` | OWL 2, RDF 1.1    | **between(0,∞)**                |
-| `xsd:nonPositiveInteger` | OWL 2, RDF 1.1    | **between(-∞,0)**               |
-| `xsd:normalizedString`   | OWL 2, RDF 1.1    | ???                             |
-| `xsd:positiveInteger`    | OWL 2, RDF 1.1    | **between(1,∞)**                |
+| `xsd:negativeInteger`    | OWL 2, RDF 1.1    | between(-∞,-1) OpenIssue2       |
+| `xsd:nonNegativeInteger` | OWL 2, RDF 1.1    | between(0,∞) OpenIssue2         |
+| `xsd:nonPositiveInteger` | OWL 2, RDF 1.1    | between(-∞,0) OpenIssue2        |
+| `xsd:normalizedString`   | OWL 2, RDF 1.1    | TODO                            |
+| `xsd:positiveInteger`    | OWL 2, RDF 1.1    | between(1,∞) OpenIssue2         |
 | `xsd:short`              | OWL 2, RDF 1.1    | between(-32768,32767)           |
 | `xsd:string`             | OWL 2, RDF 1.1    | string                          |
-| `xsd:time`               | OWL 1, RDF 1.1    | TBD                             |
-| `xsd:token`              | OWL 2, RDF 1.1    | ???                             |
+| `xsd:time`               | OWL 1, RDF 1.1    | OpenIssue1                      |
+| `xsd:token`              | OWL 2, RDF 1.1    | TODO                            |
 | `xsd:unsignedByte`       | OWL 2, RDF 1.1    | between(0,255)                  |
 | `xsd:unsignedInt`        | OWL 2  RDF 1.1    | between(0,4294967295)           |
 | `xsd:unsignedLong`       | OWL 2, RDF 1.1    | between(0,18446744073709551615) |
 | `xsd:unsignedShort`      | OWL 2, RDF 1.1    | between(0,65535)                |
-| `xsd:yearMonthDuration`  |      , RDF 1.1    | TBD                             |
+| `xsd:yearMonthDuration`  |      , RDF 1.1    | OpenIssue1                      |
+
+Open issues:
+  1. Date-time, recurring date-time and duration representations.
+     Two places: internal value space and Prolog representation.
+     There are several options:
+     * Value space
+       * Canonical strings
+       * Time-stamp
+     * Prolog representation
+       * Canonical strings
+       * Time-stamp
+       * Compound term or dict.  These are expensive to create and parse, so most likely not a good idea.
+  2. Countably infinite rationals/decimals/integers cannot be fully supported.
+     An exception/warning may be thrown whenever a rational that is too lage is attempted to be asserted.
+  3. Floating point numbers have values that are not covered by Prolog float: NaN, -0, +0, -∞, +∞.
+  4. Should HTML/XML literals be stored as serializations or as DOM objects?
+
 
 ### 1.4 Literal sorting
 
