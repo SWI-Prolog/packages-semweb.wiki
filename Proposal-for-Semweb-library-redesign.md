@@ -64,8 +64,8 @@ Proposal:
 
 | **Datatype**             | **Compatibility** | **Prolog type**                 |
 |:------------------------:|:-----------------:|:-------------------------------:|
-| `owl:rational`           | OWL 2             | ??? |
-| `owl:real`               | OWL 2             | ??? |
+| `owl:rational`           | OWL 2             | **rational**                    |
+| `owl:real`               | OWL 2             | ???                             |
 | `xsd:NCName`             | OWL               | ???                             |
 | `xsd:NMTOKEN`            | OWL               | ???                             |
 | `xsd:Name`               | OWL               | ???                             |
