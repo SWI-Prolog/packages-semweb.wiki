@@ -1,1 +1,2 @@
-Welcome to the packages-semweb wiki!
+Proposal for redesigning Semweb:
+  1. [Graphs](Graphs)
