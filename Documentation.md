@@ -22,14 +22,16 @@ Variable names:
 
 | **Variable name** | **Intended expansion** |
 |:-----------------:|:----------------------:|
+| `BN`              | Blank node             |
 | `C`               | Class                  |
 | `D`               | Datatype               |
 | `G`               | Graph                  |
 | `I`               | Instance               |
+| `Lit`             | Literal                |
 | `Lex`             | Lexical expression     |
 | `O`               | Object term            |
 | `P`               | Predicate term         |
-|                   | Property               |
+| `P`               | Property               |
 | `S`               | Subject term           |
 | `T`               | RDF term               |
 | `V`               | Value                  |
